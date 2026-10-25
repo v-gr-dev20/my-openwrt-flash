@@ -61,3 +61,50 @@ config interface 'lte'
 	option device 'eth2'
 	option proto 'dhcp'
 
+config interface 'wan2'
+	option device 'tun0'
+	option proto 'static'
+	option ipaddr '198.18.0.1'
+	option netmask '255.255.255.0'
+	option ip4table '2'
+
+config route 'wan2_default'
+	option interface 'wan2'
+	option target '0.0.0.0/0'
+
+config device 'br_lan2'
+	option name 'br-lan2'
+	option type 'bridge'
+	option bridge_empty '1'
+
+config interface 'lan2'
+	option device 'br-lan2'
+	option proto 'static'
+	option ipaddr '192.168.41.1'
+	option netmask '255.255.255.0'
+
+config rule 'lan2_to_wan2'
+	option in 'lan2'
+	option lookup '2'
+	option priority '100'
+
+config rule 'lan2_unreachable'
+	option in 'lan2'
+	option action 'unreachable'
+	option priority '101'
+
+config rule 'lan2_local'
+	option dest '192.168.41.0/24'
+	option lookup 'main'
+	option priority '90'
+
+config rule 'lan2_src_to_wan2'
+	option src '192.168.41.0/24'
+	option lookup '2'
+	option priority '102'
+
+config rule 'lan2_src_unreachable'
+	option src '192.168.41.0/24'
+	option action 'unreachable'
+	option priority '103'
+

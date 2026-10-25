@@ -43,3 +43,11 @@ config odhcpd 'odhcpd'
 	option loglevel '4'
 	option piofolder '/tmp/odhcpd-piofolder'
 
+config dhcp 'lan2'
+	option interface 'lan2'
+	option start '100'
+	option limit '150'
+	option leasetime '12h'
+	option dhcpv4 'server'
+	list dhcp_option '6,8.8.8.8,1.1.1.1'
+

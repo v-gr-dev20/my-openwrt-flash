@@ -1,0 +1,10 @@
+tunnel:
+  name: tun0
+  mtu: 1500
+  multi-queue: false
+  ipv4: 198.18.0.1
+
+socks5:
+  port: 1080
+  address: 127.0.0.1
+  udp: 'udp'

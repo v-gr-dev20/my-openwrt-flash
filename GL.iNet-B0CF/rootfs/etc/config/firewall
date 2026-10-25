@@ -133,3 +133,23 @@ config rule
 	option target 'ACCEPT'
 	option name 'Allow-HTTPS'
 
+config zone 'wan2'
+	option name 'wan2'
+	option input 'REJECT'
+	option output 'ACCEPT'
+	option forward 'REJECT'
+	option masq '1'
+	option mtu_fix '1'
+	list network 'wan2'
+
+config zone 'lan2'
+	option name 'lan2'
+	option input 'ACCEPT'
+	option output 'ACCEPT'
+	option forward 'ACCEPT'
+	list network 'lan2'
+
+config forwarding 'lan2_wan2'
+	option src 'lan2'
+	option dest 'wan2'
+
