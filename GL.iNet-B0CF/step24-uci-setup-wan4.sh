@@ -53,12 +53,16 @@ set network.wan4_default.target='0.0.0.0/0'
 set network.lan2_to_wan4=rule
 set network.lan2_to_wan4.in='lan2'
 set network.lan2_to_wan4.lookup='4'
-set network.lan2_to_wan4.priority='97'
+set network.lan2_to_wan4.priority='95'
+
+set network.lan2_to_wan3.priority='97'
 
 set network.lan2_src_to_wan4=rule
 set network.lan2_src_to_wan4.src='192.168.41.0/24'
 set network.lan2_src_to_wan4.lookup='4'
-set network.lan2_src_to_wan4.priority='117'
+set network.lan2_src_to_wan4.priority='115'
+
+set network.lan2_src_to_wan3.priority='117'
 
 set firewall.wan4=zone
 set firewall.wan4.name='wan4'

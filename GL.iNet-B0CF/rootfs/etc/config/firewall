@@ -168,12 +168,12 @@ config forwarding 'lan2_wan3'
 
 config zone 'wan4'
 	option name 'wan4'
-	list network 'wan4'
 	option input 'REJECT'
 	option output 'ACCEPT'
 	option forward 'REJECT'
 	option masq '1'
 	option mtu_fix '1'
+	list network 'wan4'
 
 config forwarding 'lan2_wan4'
 	option src 'lan2'
