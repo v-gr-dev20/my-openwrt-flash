@@ -1,4 +1,4 @@
-# !Powershell
+﻿# !Powershell
 # Скрипт запускает sh-скрипт на удаленном хосте через ssh
 
 function main
@@ -18,7 +18,7 @@ function main
 	foreach( $item in @(
 				$script,
 				$( Join-Path $projectPath $script ),
-				$( Join-Path $projectPath "../scripts" $script )
+				$( Join-Path ( Join-Path $projectPath "../scripts" ) $script )
 			) )
 	{
 		if( Test-Path -Path $item ) {

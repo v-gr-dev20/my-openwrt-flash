@@ -1,7 +1,22 @@
-# !Powershell
+﻿# !Powershell
 # Общие фукции
 # Для включения функций в код скрипта (include) использовать следующую строку
 # . $( Join-Path -Path "$( $MyInvocation.MyCommand.Path |Split-Path -parent )" -ChildPath "common.ps1" )
+
+function Convert-ToHashtable( $obj ) {
+    if ( $null -eq $obj ) { return $null }
+    if ( $obj -is [System.Collections.IEnumerable] -and $obj -isnot [string] -and $obj -isnot [System.Collections.IDictionary] ) {
+        $arr = @()
+        foreach ( $item in $obj ) { $arr += ,( Convert-ToHashtable $item ) }
+        return ,$arr
+    }
+    if ( $obj -is [PSCustomObject] ) {
+        $hash = @{}
+        foreach ( $p in $obj.PSObject.Properties ) { $hash[$p.Name] = Convert-ToHashtable $p.Value }
+        return $hash
+    }
+    return $obj
+}
 
 # Считывает параметры программы из файла config.json
 function getConfig( [Parameter( Position = 0 )][string] $projectName )
@@ -10,7 +25,11 @@ function getConfig( [Parameter( Position = 0 )][string] $projectName )
 	$projectPath = getProject( $projectName )
 	$configPath = Join-Path $projectPath 'config.json'
 	if( Test-Path $configPath -PathType leaf ) {
-		$result = Get-Content $configPath |ConvertFrom-Json -AsHashtable
+		try {
+			$result = Get-Content $configPath |ConvertFrom-Json -AsHashtable
+		} catch {
+			$result = Convert-ToHashtable ( Get-Content $configPath -Raw |ConvertFrom-Json )
+		}
 		$result.configPath = $configPath
 	}
 	# вызов без параметров - получаем имя проекта из папки конфига
@@ -31,9 +50,9 @@ function getProject( [Parameter( Position = 0 )][string] $projectName )
 		$projectName = ''
 	}
 	$projectPath = $(
-		if( Test-Path ( Join-Path $thisScriptDirPath $projectName 'config.json' ) -PathType leaf ) {
+		if( Test-Path ( Join-Path ( Join-Path $thisScriptDirPath $projectName ) 'config.json' ) -PathType leaf ) {
 			Join-Path $thisScriptDirPath $projectName
-		} elseif( Test-Path ( Join-Path ( $thisScriptDirPath |Split-Path -parent ) $projectName 'config.json' ) -PathType leaf ) {
+		} elseif( Test-Path ( Join-Path ( Join-Path ( $thisScriptDirPath |Split-Path -parent ) $projectName ) 'config.json' ) -PathType leaf ) {
 			Join-Path ( $thisScriptDirPath |Split-Path -parent ) $projectName
 		} elseif( Test-Path ( Join-Path $thisScriptDirPath $projectName ) -PathType Container ) {
 			Join-Path $thisScriptDirPath $projectName
