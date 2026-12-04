@@ -1,4 +1,4 @@
-# !Powershell
+﻿# !Powershell
 # Скрипт сохраняет в локальной папке файлы конфигурации openwrt:/etc,/usr/lib c удаленного устройства через ssh
 
 function main( [Parameter( Position = 0 )][string[]] $commandLineArgs )
@@ -11,7 +11,11 @@ function main( [Parameter( Position = 0 )][string[]] $commandLineArgs )
 		mkdir -p "$localTargetRoot" > $null
 	}
 
-	getAndSyncOpenwrtConfig $anURNpartOfConfig $localTargetRoot > $null 2>&1
+	[string[]]$extraConfigItems = @()
+	if( $config.ContainsKey( 'etcConfigItems' ) -and $null -ne $config.etcConfigItems ) {
+		$extraConfigItems = [string[]]$config.etcConfigItems
+	}
+	getAndSyncOpenwrtConfig $anURNpartOfConfig $localTargetRoot $extraConfigItems > $null 2>&1
 }
 
 # include
@@ -19,7 +23,7 @@ function main( [Parameter( Position = 0 )][string[]] $commandLineArgs )
 . $( Join-Path -Path "$( $MyInvocation.MyCommand.Path |Split-Path -parent )" -ChildPath "ssh-functions.ps1" )
 
 # Синхронизирует файлы конфигурации openwrt в локальной папке (добавляются новые, удаляются отсутствующие, перезаписываются измененные)
-function getAndSyncOpenwrtConfig( [Parameter( Position = 0 )] $config, [Parameter( Position = 1 )][string] $localTargetRoot )
+function getAndSyncOpenwrtConfig( [Parameter( Position = 0 )] $config, [Parameter( Position = 1 )][string] $localTargetRoot, [Parameter( Position = 2 )][string[]] $extraConfigItems = @() )
 {
 	<#assert#> if( [string]::IsNullOrEmpty( $localTargetRoot ) ) { throw }
 	$deviceURN = Get-Host-URN $config
@@ -40,6 +44,9 @@ function getAndSyncOpenwrtConfig( [Parameter( Position = 0 )] $config, [Paramete
 		'/rwm/upper/etc/crontabs'
 		'/rwm/upper/usr/lib/opkg/status'
 	)
+	if( 0 -lt $extraConfigItems.Count ) {
+		$openwrtConfigItems = @( $openwrtConfigItems + $extraConfigItems | Select-Object -Unique )
+	}
 	Get-Files $config $openwrtConfigItems $localTargetRoot
 }
 
