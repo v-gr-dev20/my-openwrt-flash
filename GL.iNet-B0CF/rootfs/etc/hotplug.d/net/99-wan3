@@ -1,0 +1,14 @@
+#!/bin/sh
+DEV="${DEVICENAME:-$INTERFACE}"
+[ "$DEV" = "tun1" ] || exit 0
+
+case "$ACTION" in
+	add|bind)
+		logger -t hotplug-tun1 "tun1 $ACTION detected, bringing up wan3"
+		ubus call network.interface.wan3 up 2>/dev/null || ifup wan3
+		;;
+	remove)
+		logger -t hotplug-tun1 "tun1 $ACTION detected, bringing down wan3"
+		ubus call network.interface.wan3 down 2>/dev/null || ifdown wan3
+		;;
+esac

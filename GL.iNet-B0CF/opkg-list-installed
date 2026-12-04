@@ -169,6 +169,7 @@ luci - 25.340.26705~d88390b
 luci-app-ddns - 26.052.42948~5f0d7d5
 luci-app-firewall - 25.340.26705~d88390b
 luci-app-package-manager - 25.340.26705~d88390b
+luci-app-sshtunnel - 1.1.0-r1
 luci-base - 25.340.26705~d88390b
 luci-light - 25.340.26705~d88390b
 luci-mod-admin-full - 25.340.26705~d88390b
@@ -191,6 +192,8 @@ ntfs-3g - 2022.10.3-r1
 ntfs-3g-utils - 2022.10.3-r1
 odhcp6c - 2024.09.25~b6ae9ffa-r1
 odhcpd-ipv6only - 2025.10.02~b14cf98c-r2
+openssh-client - 9.9_p2-r2
+openssh-keygen - 9.9_p2-r2
 openwrt-keyring - 2024.11.01~fbae29d7-r2
 opkg - 2024.10.16~38eccbb1-r1
 ppp - 2.5.1-r1
@@ -208,6 +211,7 @@ rpcd-mod-ucode - 2025.09.01~bba95191-r1
 screen - 4.9.1-r2
 speedtest-netperf - 1.1.0-r1
 sshfs - 3.7.2-r3
+sshtunnel - 5-r2
 swap-utils - 2.40.2-r1
 terminfo - 6.4-r2
 tree - 2.2.1-r1

@@ -275,6 +275,15 @@ Status: install ok installed
 Architecture: aarch64_cortex-a53
 Installed-Time: 1766005702
 
+Package: sshtunnel
+Version: 5-r2
+Depends: libc
+Status: install user installed
+Architecture: all
+Conffiles:
+ /etc/config/sshtunnel 27583403c86c6c40d826fca72332aa17321a95b0df09d618cb5d9a1398fcff1f
+Installed-Time: 1795795651
+
 Package: kmod-crypto-md5
 Version: 6.6.119-r1
 Depends: kernel (= 6.6.119~6a9e125268c43e0bae8cecb014c8ab03-r1), kmod-crypto-hash
@@ -872,6 +881,13 @@ Architecture: aarch64_cortex-a53
 Installed-Time: 1766005702
 Auto-Installed: yes
 
+Package: luci-app-sshtunnel
+Version: 1.1.0-r1
+Depends: libc, luci-base, sshtunnel
+Status: install user installed
+Architecture: all
+Installed-Time: 1795795652
+
 Package: libblkid1
 ABIVersion: 1
 Version: 2.40.2-r1
@@ -1331,6 +1347,14 @@ Status: install user installed
 Architecture: aarch64_cortex-a53
 Installed-Time: 1771878382
 
+Package: openssh-keygen
+Version: 9.9_p2-r2
+Depends: libc, libopenssl3, zlib
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Installed-Time: 1795795651
+Alternatives: 200:/usr/bin/ssh-keygen:/usr/libexec/ssh-keygen-openssh
+
 Package: swap-utils
 Version: 2.40.2-r1
 Depends: libc, librt, libblkid1
@@ -1751,6 +1775,16 @@ Depends: kernel (= 6.6.119~6a9e125268c43e0bae8cecb014c8ab03-r1), kmod-crypto-has
 Status: install user installed
 Architecture: aarch64_cortex-a53
 Installed-Time: 1771878390
+
+Package: openssh-client
+Version: 9.9_p2-r2
+Depends: libc, libopenssl3, zlib
+Status: install user installed
+Architecture: aarch64_cortex-a53
+Conffiles:
+ /etc/ssh/ssh_config d12f4f223cd089cc47121cdfcd10463965db41e63c425c68e9a2bbf7b3e26a3f
+Installed-Time: 1795795650
+Alternatives: 200:/usr/bin/ssh:/usr/libexec/ssh-openssh, 200:/usr/bin/scp:/usr/libexec/scp-openssh
 
 Package: rpcd-mod-iwinfo
 Version: 2025.09.01~bba95191-r1
