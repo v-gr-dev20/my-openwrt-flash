@@ -1,0 +1,17 @@
+
+config tunnel 'main'
+	option enabled '1'
+	option interface 'wan2'
+	option port '22'
+	option user 'root'
+	option identity_file '/root/.ssh/id_ed25519'
+	option remote_bind_addr '127.0.0.1'
+	option remote_port '2211'
+	option local_host '127.0.0.1'
+	option local_port '22'
+	option server_alive_interval '15'
+	option server_alive_count_max '3'
+	option connect_timeout '10'
+	option retry_delay '10'
+	option startup_delay '3'
+

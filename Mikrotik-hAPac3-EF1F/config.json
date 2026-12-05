@@ -12,13 +12,16 @@
 ,	etcConfigItems:
 		[
 			"/etc/hev-socks5-tunnel"
+		,	"/etc/hotplug.d/iface/99-wan2-ssh"
 		,	"/etc/hotplug.d/net/99-wan2"
 		,	"/etc/hotplug.d/net/99-wan3"
 		,	"/etc/hotplug.d/net/99-wan4"
 		,	"/etc/init.d/hev-socks5-tunnel"
+		,	"/etc/init.d/wan2-ssh"
 		,	"/etc/init.d/wan2-watchdog"
 		,	"/etc/init.d/xray"
 		,	"/etc/xray/config.json"
+		,	"/usr/sbin/wan2-ssh.sh"
 		,	"/usr/sbin/wan2-watchdog.sh"
 		]
 }
