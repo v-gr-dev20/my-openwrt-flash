@@ -84,3 +84,11 @@ config host
 	option mac '48:E1:5C:5E:5C:A5'
 	option ip '192.168.120.9'
 
+config dhcp 'lan2'
+	option interface 'lan2'
+	option start '100'
+	option limit '150'
+	option leasetime '12h'
+	option dhcpv4 'server'
+	list dhcp_option '6,8.8.8.8,1.1.1.1'
+

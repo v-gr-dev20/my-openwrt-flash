@@ -1,0 +1,9 @@
+
+config xray 'enabled'
+	option enabled '1'
+
+config xray 'config'
+	option datadir '/usr/share/xray'
+	option format 'json'
+	list conffiles '/etc/xray/config.json'
+

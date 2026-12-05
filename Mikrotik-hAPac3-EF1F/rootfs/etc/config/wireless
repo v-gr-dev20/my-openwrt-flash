@@ -32,3 +32,11 @@ config wifi-iface 'default_radio1'
 	option key 'xxxxxxxxxx'
 	option encryption 'psk2'
 
+config wifi-iface 'wifinet2'
+	option device 'radio0'
+	option network 'lan2'
+	option mode 'ap'
+	option ssid 'Mikrotik-EF1F-2'
+	option encryption 'psk2'
+	option key 'xxxxxxxxxx'
+

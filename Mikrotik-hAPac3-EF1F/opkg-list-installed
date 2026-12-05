@@ -133,6 +133,7 @@ kmod-pppoe - 5.10.176-1
 kmod-pppox - 5.10.176-1
 kmod-scsi-core - 5.10.176-1
 kmod-slhc - 5.10.176-1
+kmod-tun - 5.10.176-1
 kmod-usb-core - 5.10.176-1
 kmod-usb-dwc3 - 5.10.176-1
 kmod-usb-dwc3-qcom - 5.10.176-1
@@ -215,6 +216,7 @@ luci - git-23.093.42303-d58cd69
 luci-app-ddns - git-23.093.42303-d0d5cd1
 luci-app-firewall - git-23.093.42704-1c01c64
 luci-app-opkg - git-23.093.42303-e16f620
+luci-app-sshtunnel - 1.1.0
 luci-app-wol - git-21.154.28269-c7b7b42
 luci-base - git-23.093.57104-ce20b4a
 luci-lib-base - git-20.232.39649-1f6dc29
@@ -240,6 +242,8 @@ ntfs-3g - 2021.8.22-2-fuseint
 ntfs-3g-utils - 2021.8.22-2-fuseint
 odhcp6c - 2022-08-05-7d21e8d8-18
 odhcpd-ipv6only - 2023-01-02-4a673e1c-2
+openssh-client - 9.8p1-1
+openssh-keygen - 9.8p1-1
 openwrt-keyring - 2022-03-25-62471e69-3
 opkg - 2022-02-24-d038e5b6-1
 ppp - 2.4.9.git-2021-01-04-3
@@ -256,6 +260,7 @@ rpcd-mod-rrdns - 20170710
 screen - 4.8.0-2
 speedtest-netperf - 1.0.0-1
 sshfs - 3.7.2-2
+sshtunnel - 4-5
 swap-utils - 2.37.4-1
 swconfig - 12
 terminfo - 6.3-2
@@ -275,6 +280,7 @@ ucode-mod-uci - 2022-12-02-46d93c9c-1
 uhttpd - 2022-10-31-23977554-1
 uhttpd-mod-ubus - 2022-10-31-23977554-1
 uhubctl - 2.4.0-1
+unzip - 6.0-8
 urandom-seed - 3
 urngd - 2020-01-21-c7f7b6b6-1
 usb-modeswitch - 2022-02-24-3c8595a4-1
@@ -282,4 +288,5 @@ usbutils - 014-1
 usign - 2020-05-23-f1f65026-1
 wireless-regdb - 2023.02.13-1
 wpad-basic-wolfssl - 2022-01-16-cff80b4f-16.2
+xray-core - 1.8.3-1
 zlib - 1.2.11-6
