@@ -44,15 +44,15 @@ config host
 
 config host
 	option mac 'E8:DE:27:AF:CB:A6'
-	option ip '192.168.120.3'
 	option name 'TL-WA750RE'
 	option dns '1'
+	option ip '192.168.120.3'
 
 config host
 	option mac '68:B5:99:8F:64:9A'
-	option ip '192.168.120.4'
 	option name 'NPI8F649A'
 	option dns '1'
+	option ip '192.168.120.4'
 
 config host
 	option name 'Speakers'
@@ -62,21 +62,21 @@ config host
 
 config host
 	option mac '7C:2F:80:55:E2:93'
-	option ip '192.168.120.6'
 	option name 'C610A-IP'
 	option dns '1'
+	option ip '192.168.120.6'
 
 config host
 	option mac 'D4:12:43:78:F8:5E'
-	option ip '192.168.120.7'
 	option name 'Yandex'
 	option dns '1'
+	option ip '192.168.120.7'
 
 config host
 	option mac 'D0:03:4B:4F:82:25'
-	option ip '192.168.120.8'
 	option dns '1'
 	option name 'Gostinaa-old'
+	option ip '192.168.120.8'
 
 config host
 	option name 'Gostinaa'
