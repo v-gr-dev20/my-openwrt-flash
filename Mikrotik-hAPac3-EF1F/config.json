@@ -16,7 +16,9 @@
 		,	"/etc/hotplug.d/net/99-wan3"
 		,	"/etc/hotplug.d/net/99-wan4"
 		,	"/etc/init.d/hev-socks5-tunnel"
+		,	"/etc/init.d/wan2-watchdog"
 		,	"/etc/init.d/xray"
 		,	"/etc/xray/config.json"
+		,	"/usr/sbin/wan2-watchdog.sh"
 		]
 }

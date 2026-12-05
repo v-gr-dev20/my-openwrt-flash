@@ -1,0 +1,11 @@
+
+config watchdog 'main'
+	option enabled '1'
+	option interface 'wan2'
+	option src_interface 'lan2'
+	option interval '30'
+	option timeout '6'
+	option fail_threshold '3'
+	option cooldown '30'
+	option startup_delay '15'
+
