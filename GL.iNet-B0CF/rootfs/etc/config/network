@@ -157,3 +157,15 @@ config rule 'lan_local'
 	option lookup 'main'
 	option priority '91'
 
+config rule 'wan3_srv_no_vpn'
+	option in 'loopback'
+	option dest '100.51.181.146/32'
+	option action 'unreachable'
+	option priority '40000'
+
+config rule 'wan4_srv_no_vpn'
+	option in 'loopback'
+	option dest '3.76.234.53/32'
+	option action 'unreachable'
+	option priority '40000'
+

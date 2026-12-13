@@ -17,6 +17,7 @@
 ,	etcConfigItems:
 		[
 			"/etc/hev-socks5-tunnel"
+		,	"/etc/hotplug.d/iface/99-sshtunnel-wan"
 		,	"/etc/hotplug.d/net/99-wan2"
 		,	"/etc/hotplug.d/net/99-wan3"
 		,	"/etc/hotplug.d/net/99-wan4"
