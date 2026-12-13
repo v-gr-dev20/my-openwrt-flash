@@ -1,25 +1,19 @@
 
 config dnsmasq
 	option domainneeded '1'
-	option boguspriv '1'
-	option filterwin2k '0'
 	option localise_queries '1'
 	option rebind_protection '1'
 	option rebind_localhost '1'
 	option local '/lan/'
 	option domain 'lan'
 	option expandhosts '1'
-	option nonegcache '0'
 	option cachesize '1000'
 	option authoritative '1'
 	option readethers '1'
 	option leasefile '/tmp/dhcp.leases'
 	option resolvfile '/tmp/resolv.conf.d/resolv.conf.auto'
-	option nonwildcard '1'
 	option localservice '1'
 	option ednspacket_max '1232'
-	option filter_aaaa '0'
-	option filter_a '0'
 
 config dhcp 'lan'
 	option interface 'lan'
@@ -50,4 +44,11 @@ config dhcp 'lan2'
 	option leasetime '12h'
 	option dhcpv4 'server'
 	list dhcp_option '6,8.8.8.8,1.1.1.1'
+
+config host
+	option name 'NPI8F649A'
+	list mac '68:B5:99:8F:64:9A'
+	option ip '192.168.40.4'
+	list tag 'print'
+	list tag 'scan'
 
