@@ -152,3 +152,8 @@ config rule 'lan2_src_to_wan4'
 	option lookup '4'
 	option priority '115'
 
+config rule 'lan_local'
+	option dest '192.168.40.0/24'
+	option lookup 'main'
+	option priority '91'
+

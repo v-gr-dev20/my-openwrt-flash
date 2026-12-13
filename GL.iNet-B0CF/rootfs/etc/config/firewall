@@ -179,3 +179,11 @@ config forwarding 'lan2_wan4'
 	option src 'lan2'
 	option dest 'wan4'
 
+config forwarding 'lan_lan2'
+	option src 'lan'
+	option dest 'lan2'
+
+config forwarding 'lan2_lan'
+	option src 'lan2'
+	option dest 'lan'
+
